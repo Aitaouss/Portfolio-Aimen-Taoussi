@@ -21,6 +21,7 @@ interface Project {
   githubUrl?: string;
   liveUrl?: string;
   figmaUrl?: string;
+  npmUrl?: string;
   delay: string;
 }
 
@@ -82,7 +83,9 @@ export default function Projects(): JSX.Element {
       category: "tools",
       badge: "Open Source",
       liveUrl: "https://stack-forge.aitaouss.me/",
+      npmUrl: "https://www.npmjs.com/package/create-stackforge-app",
       delay: "0.3s",
+      githubUrl: "https://github.com/Aitaouss/StackForge",
     },
     {
       name: "prospectflow",
@@ -398,6 +401,34 @@ function ProjectCard({ project }: { project: Project }): JSX.Element {
               <a href={primaryHref} target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="w-4 h-4 mr-2 shrink-0" />
                 {primaryLabel}
+              </a>
+            </Button>
+          )}
+
+          {project.npmUrl && (
+            <Button
+              size="icon"
+              variant="outline"
+              className="btn-modern h-9 w-9 shrink-0 rounded-full border-white/10 bg-white/[0.03] text-neutral-300 hover:bg-white hover:text-black"
+              asChild
+            >
+              <a
+                href={project.npmUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.name} on npm`}
+              >
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path fill="#cb3837" d="M1 1h22v22H1z" />
+                  <path
+                    fill="white"
+                    d="M4.75 4.75h14.5v14.5H15.5V8.5H12v10.75H4.75z"
+                  />
+                </svg>
               </a>
             </Button>
           )}
